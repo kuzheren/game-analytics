@@ -9,7 +9,7 @@
 
 | Файл | Что внутри | Источник |
 |---|---|---|
-| `data/games.csv` | 2347 игр из Google Play: установки, рейтинг, жанр, разработчик и др. | Google Play (`google-play-scraper`), собрано 07.01.2026 |
-| `data/search_hits.csv` | выдача поиска по 204 запросам | Google Play |
-| `data/market.csv` | показатели рынка мобильных игр | AppBrain, 42matters, Newzoo, Sensor Tower и др. |
-| `data/tools.csv` | сравнение инструментов аналитики | официальные сайты сервисов |
+| `nalysis/data/games.csv` | 2347 игр из Google Play: установки, рейтинг, жанр, разработчик и др. | Google Play (`google-play-scraper`), собрано 07.01.2026 |
+| `nalysis/data/search_hits.csv` | выдача поиска по 204 запросам | Google Play |
+| `nalysis/data/market.csv` | показатели рынка мобильных игр | AppBrain, 42matters, Newzoo, Sensor Tower и др. |
+| `nalysis/data/tools.csv` | сравнение инструментов аналитики | официальные сайты сервисов |

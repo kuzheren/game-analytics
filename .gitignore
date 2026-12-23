@@ -1,2 +1,1 @@
-data/raw_apps.jsonl
-*.py
+/analysis/local/
