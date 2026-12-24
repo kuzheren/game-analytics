@@ -1,0 +1,40 @@
+<nav class="navbar navbar-dark bg-gray-800 d-lg-none px-3">
+  <span class="navbar-brand">Collapsion Sandbox</span>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-label="Toggle menu">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+</nav>
+
+<nav id="sidebarMenu" class="sidebar d-lg-block bg-gray-800 text-white collapse">
+  <div class="sidebar-inner px-4 pt-3">
+    <ul class="nav flex-column pt-2">
+      <li class="nav-item mb-4 d-flex align-items-center">
+        <span class="avatar rounded bg-secondary text-dark fw-extrabold me-2">CS</span>
+        <div>
+          <strong>Collapsion</strong>
+          <div class="small text-gray-400">Sandbox</div>
+        </div>
+        <button class="btn-close btn-close-white ms-auto d-lg-none" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-label="Close menu"></button>
+      </li>
+
+      {% for item in menu %}
+      {% if item.path == '/import' %}
+      <li class="dropdown-divider mt-3 mb-3 border-gray-700"></li>
+      {% endif %}
+      <li class="nav-item {% if item.title == page %}active{% endif %}">
+        <a href="{{ item.path }}" class="nav-link">
+          <img src="/static/{{ item.icon }}.svg" alt="" width="19" height="19" class="me-3">
+          <span class="sidebar-text">{{ item.title }}</span>
+        </a>
+      </li>
+      {% endfor %}
+
+      <li class="dropdown-divider mt-3 mb-3 border-gray-700"></li>
+      <li class="nav-item">
+        <form action="/logout" method="post">
+          <button class="nav-link bg-transparent border-0 w-100" type="submit"><span class="me-3 fs-5">↪</span> Sign out</button>
+        </form>
+      </li>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,20 @@
+<div class="col-xl-{{ 12 if country else 6 }} mb-4">
+  <div class="card card-body border-0 shadow h-100">
+    <h2 class="h5">Revenue by format</h2>
+    {% if revenue_by_format.values()|sum > 0 %}
+    <div class="d-sm-flex align-items-center">
+      <div class="ct-chart-traffic-share flex-grow-1"></div>
+      <div class="flex-grow-1">
+        {% for name, revenue in revenue_by_format|dictsort(true) %}
+        <div class="d-flex justify-content-between gap-3 mb-2">
+          <span><span class="legend-key"></span>{{ name }}</span>
+          <strong>{{ revenue|format_metric('revenue') }}</strong>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="empty"><a href="/import">No ad revenue · Import Appodeal →</a></div>
+    {% endif %}
+  </div>
+</div>

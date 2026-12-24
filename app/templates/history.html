@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card border-0 shadow table-responsive">
+  <table class="table table-centered table-nowrap mb-0">
+    <thead class="thead-light">
+      <tr>
+        <th>Import</th>
+        <th>Source</th>
+        <th>Local time</th>
+        <th>Records</th>
+        <th>Status</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td><a class="fw-bold" href="/history/{{ log.id }}">#{{ log.id }}</a></td>
+        <td>{{ log.source }}</td>
+        <td>{{ log.created.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ '{:,}'.format(log.count) }}</td>
+        <td class="text-{{ 'success' if log.status == 'Success' else 'danger' }} fw-bold">{{ log.status }}</td>
+        <td class="text-wrap">{{ log.detail }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6">No imports yet. <a href="/import">Import a report</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if show_back_button %}
+<a class="btn btn-gray-800 mt-4" href="/history">All imports</a>
+{% endif %}
+{% endblock %}

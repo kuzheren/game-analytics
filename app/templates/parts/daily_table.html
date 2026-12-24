@@ -1,0 +1,26 @@
+<div class="card border-0 shadow">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h2 class="h5 mb-0">Daily statistics</h2>
+    <a class="btn btn-secondary btn-sm" href="/export/{{ page|lower }}?{{ full_query }}">Export CSV</a>
+  </div>
+  <div class="table-responsive daily">
+    <table class="table table-centered table-nowrap mb-0">
+      <thead class="thead-light">
+        <tr>
+          {% for metric in columns %}
+          <th>{{ labels[metric] }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for day in rows|reverse %}
+        <tr>
+          {% for metric in columns %}
+          <td>{{ day.get(metric)|format_metric(metric) }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

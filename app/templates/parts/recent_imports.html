@@ -1,0 +1,11 @@
+{% if recent_imports %}
+<div class="card border-0 shadow card-body">
+  <h2 class="h5">Recent imports</h2>
+  {% for log in recent_imports %}
+  <a class="d-flex justify-content-between border-top py-2" href="/history/{{ log.id }}">
+    <span>{{ log.source }}</span>
+    <span class="text-{{ 'success' if log.status == 'Success' else 'danger' }}">{{ log.status }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}

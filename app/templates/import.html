@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block body %}
+
+{% for message in messages %}
+<div role="alert" class="alert alert-{{ 'success' if message.success else 'warning' }}">{{ message.text }}</div>
+{% endfor %}
+
+<div class="row">
+  <div class="col-xl-6 mb-4">
+    <form class="card card-body border-0 shadow h-100" method="post" action="/import/gameanalytics" enctype="multipart/form-data">
+      <h2 class="h5">GameAnalytics</h2>
+      <p>Upload daily DAU and New Users by country, or global Playtime per session. You can select several reports.</p>
+      <label for="files">Explore CSV files</label>
+      <input id="files" name="files" class="form-control mb-4" type="file" accept=".csv" multiple required>
+      <div class="mt-auto"><button class="btn btn-gray-800">Import CSV</button></div>
+    </form>
+  </div>
+
+  <div class="col-xl-6 mb-4">
+    <form class="card card-body border-0 shadow h-100" method="post" action="/import/appodeal">
+      <h2 class="h5">Appodeal Reporting API</h2>
+      <p>Refresh up to 31 days by country and ad format. The most recent days may still change.</p>
+      <div class="row mb-4">
+        <div class="col-sm-6">
+          <label for="start">Start</label>
+          <input id="start" name="start" type="date" class="form-control" value="{{ start }}" max="{{ today }}" required>
+        </div>
+        <div class="col-sm-6">
+          <label for="end">End</label>
+          <input id="end" name="end" type="date" class="form-control" value="{{ today }}" max="{{ today }}" required>
+        </div>
+      </div>
+      <div class="mt-auto"><button class="btn btn-gray-800">Fetch report</button></div>
+    </form>
+  </div>
+
+  <div class="col-xl-6 mb-4">
+    <form class="card card-body border-0 shadow" method="post" action="/import/json" enctype="multipart/form-data">
+      <h2 class="h5">Appodeal offline report</h2>
+      <p>Use a complete output_result JSON for this game, grouped by date, country and banner type.</p>
+      <label for="file">Report JSON</label>
+      <input type="file" name="file" id="file" class="form-control mb-4" accept=".json" required>
+      <div><button class="btn btn-gray-800">Import JSON</button></div>
+    </form>
+  </div>
+
+  <div class="col-xl-6 mb-4">
+    <div class="card card-body bg-yellow-100 border-0 shadow">
+      <h2 class="h5">Local cache</h2>
+      <p>Matching records are updated. Blank cells leave previous values untouched. Files are processed independently.</p>
+      <a class="fw-bold" href="/history">View import history →</a>
+    </div>
+  </div>
+</div>
+<script src="/static/upload.js"></script>
+{% endblock %}

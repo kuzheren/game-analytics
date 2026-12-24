@@ -1,0 +1,21 @@
+{% import "parts/macros.html" as macros %}
+<div class="row">
+  {% for metric in card_metrics %}
+  <div class="col-md-4 mb-4">
+    <div class="card border-0 shadow h-100">
+      <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div class="icon-shape icon-shape-{{ loop.cycle('primary', 'secondary', 'tertiary') }} rounded">
+            <img class="tile-icon" alt="" width="31" src="/static/{{ loop.cycle('audience', 'money', 'chart') }}.svg">
+          </div>
+          <div>
+            <h2 class="h6 text-gray-500">{{ macros.summary_label(metric) }}</h2>
+            <h3 class="fw-extrabold mb-1">{{ summary.get(metric)|format_metric(metric) }}</h3>
+          </div>
+        </div>
+        <div class="small text-gray-500 mt-3">{{ macros.change_text(metric, changes) }}</div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

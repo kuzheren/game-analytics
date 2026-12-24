@@ -1,0 +1,31 @@
+{% if revenue_by_format and not country %}
+<div class="card border-0 shadow mb-4">
+  <h2 class="h5 card-header">Country comparison</h2>
+  <div class="table-responsive daily">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Avg DAU</th>
+          <th>Revenue</th>
+          <th>eCPM</th>
+          <th>Ad ARPDAU</th>
+          <th>Ads per DAU</th>
+          <th>Matched days</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in country_comparison %}
+        <tr>
+          <td><a href="?country={{ item.country }}&amp;start={{ start }}&amp;end={{ end }}">{{ item.country }}</a></td>
+          {% for metric in ['dau', 'revenue', 'ecpm', 'arpdau', 'ads_per_user'] %}
+          <td>{{ item.get(metric)|format_metric(metric) }}</td>
+          {% endfor %}
+          <td>{{ item.matched_days }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}

@@ -1,2 +1,6 @@
 /analysis/local/
 /.venv/
+/.env
+/instance/
+__pycache__/
+*.pyc

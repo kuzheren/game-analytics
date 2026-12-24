@@ -1,0 +1,18 @@
+{% if not country %}
+<div class="col-xl-{{ 12 if page == 'Audience' else 6 }} mb-4">
+  <div class="card card-body border-0 shadow h-100">
+    <h2 class="h5 mb-3">Top countries · {{ 'revenue' if page == 'Monetization' else 'share of daily activity' }}</h2>
+    {% for item in top_countries %}
+    <div class="d-flex justify-content-between small fw-bold mb-1">
+      <span>{{ item.country }}</span>
+      <span>{{ '%.1f'|format(item.share) }}%</span>
+    </div>
+    <div class="progress mb-2">
+      <div class="progress-bar bg-{{ loop.cycle('primary', 'secondary', 'tertiary') }}" style="width:{{ item.share }}%"></div>
+    </div>
+    {% else %}
+    <p>No country data in this period.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

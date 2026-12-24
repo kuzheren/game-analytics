@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="min-vh-100 bg-soft d-flex align-items-center">
+  <div class="container">
+    <div class="row justify-content-center form-bg-image" style="background-image:url('/static/signin.svg')">
+      <div class="col-12 d-flex align-items-center justify-content-center">
+        <div class="bg-white shadow border-0 rounded p-4 p-lg-5 w-100 fmxw-500">
+          <div class="text-center mb-4">
+            <span class="icon-shape bg-secondary rounded mb-3 fw-extrabold fs-4">CS</span>
+            <h1 class="h3">Collapsion Sandbox</h1>
+            <p class="text-gray-500">Sign in to Game Analytics</p>
+          </div>
+          <form method="post" action="/login">
+            <label for="password">Password</label>
+            <input id="password" class="form-control mb-3" type="password" name="password" required autofocus autocomplete="current-password">
+            {% if wrong_password %}
+            <p role="alert" class="text-danger">Incorrect password.</p>
+            {% endif %}
+            <button type="submit" class="btn btn-gray-800 w-100">Sign in</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

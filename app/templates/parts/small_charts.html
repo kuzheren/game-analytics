@@ -1,0 +1,9 @@
+{% import "parts/macros.html" as macros %}
+{% for metric in chart_metrics %}
+<div class="col-xl-{{ 6 if chart_metrics|length == 2 else 12 }} mb-4">
+  <div class="card card-body border-0 shadow">
+    <h2 class="h5">{{ labels[metric] }}</h2>
+    {{ macros.chart(metric, 'bar' if metric in ['impressions', 'new_users'] else 'line', summary) }}
+  </div>
+</div>
+{% endfor %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+{% include "parts/filters.html" %}
+{% include "parts/main_chart.html" %}
+{% include "parts/cards.html" %}
+<div class="row">
+  {% include "parts/small_charts.html" %}
+  {% include "parts/top_countries.html" %}
+</div>
+{% include "parts/daily_table.html" %}
+<p class="text-gray-500 small mt-3">
+  Missing observations are shown as —. Summaries use available dates only.
+  Audience totals cover exported countries only.
+  Session length is global only, shown as minutes:seconds and averaged by day.
+</p>
+{% include "parts/chart_scripts.html" %}
+{% endblock %}

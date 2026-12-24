@@ -1,0 +1,16 @@
+{% import "parts/macros.html" as macros %}
+<div class="card bg-yellow-100 border-0 shadow mb-4">
+  <div class="card-header d-sm-flex flex-row align-items-center flex-0">
+    <div class="mb-3 mb-sm-0">
+      <div class="fs-5 fw-normal mb-2">{{ macros.summary_label(main_metric) }}</div>
+      <h2 class="fs-3 fw-extrabold">{{ summary.get(main_metric)|format_metric(main_metric) }}</h2>
+      <div class="small mt-2">{{ macros.change_text(main_metric, changes) }}</div>
+    </div>
+    <div class="d-flex ms-auto gap-2">
+      {% for days in quick_periods %}
+      <a href="?days={{ days }}&amp;{{ filters_query }}" class="btn btn-{{ 'secondary' if days == length else 'gray-800' }} btn-sm">{{ days }}d</a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card-body p-2">{{ macros.chart(main_metric, 'main', summary) }}</div>
+</div>

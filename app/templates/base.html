@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page }} · Collapsion Sandbox</title>
+  <link rel="icon" href="/static/dashboard.svg">
+  <link rel="stylesheet" href="/static/volt.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+{% if request.session.get('authenticated') and page != 'Sign in' %}
+{% include "parts/menu.html" %}
+<main class="content">
+  <div class="d-flex justify-content-between align-items-center py-4">
+    <h1 class="h4 mb-0">{{ page }}</h1>
+    <a class="btn btn-sm btn-gray-800" href="/import">↑ Import data</a>
+  </div>
+{% else %}
+<main>
+{% endif %}
+  {% block body %}{% endblock %}
+  <footer class="small text-gray-500 text-center py-4">Collapsion Sandbox · Game Analytics · Volt by Themesberg</footer>
+</main>
+</body>
+</html>

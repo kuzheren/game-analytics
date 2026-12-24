@@ -1,0 +1,17 @@
+{% macro summary_label(metric) %}{{ 'Average DAU' if metric == 'dau' else labels[metric] }}{% endmacro %}
+
+{% macro change_text(metric, changes) %}
+  {% if metric in changes %}
+  <span class="text-{{ 'success' if changes[metric] >= 0 else 'danger' }} fw-bold">{{ '%+.1f'|format(changes[metric]) }}%</span> vs previous period
+  {% else %}
+  No comparison
+  {% endif %}
+{% endmacro %}
+
+{% macro chart(metric, kind, summary) %}
+  {% if summary.get(metric) is not none %}
+  <div class="plot {{ 'ct-chart-sales-value ct-series-g' if kind == 'main' else 'ct-chart-ranking ct-series-a' }}" data-metric="{{ metric }}" data-kind="{{ kind }}" role="img" aria-label="{{ labels[metric] }} by day"></div>
+  {% else %}
+  <div class="empty"><a href="/import">No {{ labels[metric]|lower }} data · Import report →</a></div>
+  {% endif %}
+{% endmacro %}

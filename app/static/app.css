@@ -1,0 +1,147 @@
+@font-face {
+    font-family: Inter;
+    src: url(inter-latin-wght-normal.woff2) format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+body {
+    font-family: Inter,system-ui,sans-serif;
+}
+
+.sidebar {
+    overflow-y: auto;
+}
+
+.sidebar .nav-link img {
+    opacity: .8;
+}
+
+.content {
+    min-width: 0;
+}
+
+.tile-icon {
+    filter: brightness(.22);
+}
+
+.plot,
+.empty,
+.ct-chart-traffic-share {
+    position: relative;
+    height: 215px;
+    min-width: 0;
+}
+
+.ct-chart-traffic-share {
+    min-width: 190px;
+}
+
+.empty {
+    display: grid;
+    place-items: center;
+    color: #6b7280;
+}
+
+.daily {
+    max-height: 480px;
+}
+
+.daily thead {
+    position: sticky;
+    top: 0;
+    background: #f2f4f6;
+    z-index: 1;
+}
+
+.plot .ct-label {
+    font-size: .72rem;
+    color: #4b5563;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.plot foreignObject {
+    overflow: visible;
+}
+
+.form-select {
+    padding-right: 2.6rem;
+}
+
+.sidebar .avatar {
+    display: grid;
+    place-items: center;
+}
+
+.legend-key {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.plot .ct-line {
+    stroke: #262b40;
+    stroke-width: 3px;
+}
+
+.plot .ct-point {
+    stroke: #262b40;
+    stroke-width: 6px;
+}
+
+.plot .ct-area {
+    fill: #f0bc74;
+    fill-opacity: .38;
+}
+
+.plot .ct-bar {
+    stroke: #31316a;
+}
+
+.ct-chart-traffic-share .ct-slice-donut {
+    stroke-width: 22px;
+}
+
+.chartist-tooltip {
+    position: absolute;
+    display: none;
+    background: #1f2937;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: .8rem;
+    pointer-events: none;
+    z-index: 9;
+}
+
+.chartist-tooltip.tooltip-show {
+    display: block;
+    opacity: 1;
+}
+
+.form-bg-image {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+@media (max-width: 575px) {
+    .content {
+        padding: 0 12px;
+    }
+
+    .card-header {
+        padding: 1rem;
+    }
+
+    .form-bg-image {
+        background: none!important;
+    }
+
+    .plot {
+        height: 170px;
+    }
+}
