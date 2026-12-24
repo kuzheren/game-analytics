@@ -39,10 +39,7 @@ def get_dashboard(request: Request):
     else:
         choose_audience_metrics(data)
 
-        if data["country"]:
-            data["columns"] = ["new_users", "dau", "day"]
-        else:
-            data["columns"] = analytics.PAGE_COLUMNS["Audience"]
+    data["columns"] = get_table_columns(data)
 
     with Session() as session:
         data["recent_imports"] = (
@@ -85,7 +82,11 @@ def get_report(request, page):
     return data
 
 def get_table_columns(data):
-    if data["page"] == "Audience" and data["country"]:
-        return ["day", "dau", "new_users"]
+    if data["page"] == "Audience" or (
+        data["page"] == "Dashboard" and "revenue" not in data["summary"]
+    ):
+        if data["country"]:
+            return ["day", "dau", "new_users"]
+        return analytics.PAGE_COLUMNS["Audience"]
     
     return data["columns"]
