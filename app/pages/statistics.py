@@ -28,6 +28,31 @@ def get_audience(request: Request):
 
     return render(request, "audience.html", **data)
 
+@router.get("/")
+def get_dashboard(request: Request):
+    data = get_report(request, "Dashboard")
+
+    if "revenue" in data["summary"]:
+        data["chart_metrics"] = ["dau", "arpdau"]
+        data["main_metric"] = "revenue"
+        data["card_metrics"] = ["dau", "arpdau", "ecpm"]
+    else:
+        choose_audience_metrics(data)
+
+        if data["country"]:
+            data["columns"] = ["new_users", "dau", "day"]
+        else:
+            data["columns"] = analytics.PAGE_COLUMNS["Audience"]
+
+    with Session() as session:
+        data["recent_imports"] = (
+            session.query(ImportLog)
+            .order_by(ImportLog.id.desc())
+            .limit(5)
+            .all()
+        )
+
+    return render(request, "dashboard.html", **data)
 
 
 def choose_audience_metrics(data):
