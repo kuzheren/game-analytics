@@ -12,7 +12,7 @@ async def check_access(request: Request, open_page):
 
     public = url_path.startswith("/static/") or url_path == "/login"
     if not public and not request.session.get("authenticated"):
-        return RedirectResponse("/login", status_code=403)
+        return RedirectResponse("/login", status_code=303)
     
     return await open_page(request)
 
